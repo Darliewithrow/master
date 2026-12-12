@@ -177,7 +177,10 @@ format_transaction_id(tx)            # full form
 format_transaction_id(tx, short=True)  # "0xabc123...56abc1"
 
 # Extract all valid IDs from a block of text
-parse_transaction_ids("tx1=0x... tx2=0x...")
+parse_transaction_ids(
+    "tx1=0xabc123def456abc123def456abc123def456abc123def456abc123def456abc1 "
+    "tx2=0xdef456abc123def456abc123def456abc123def456abc123def456abc123def4"
+)
 ```
 
 Run the script directly:

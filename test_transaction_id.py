@@ -134,6 +134,17 @@ class TestParseTransactionIds(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0], tx_lower)
 
+    def test_uppercase_prefix_normalized(self):
+        tx = "0X" + "A" * 64
+        self.assertEqual(parse_transaction_ids(tx), ["0x" + "a" * 64])
+
+    def test_following_hex_character(self):
+        tx = "0x" + "a" * 64
+        self.assertEqual(parse_transaction_ids(tx + "b"), [tx])
+
+    def test_short_candidate_not_extracted(self):
+        self.assertEqual(parse_transaction_ids("0X" + "a" * 63), [])
+
 
 if __name__ == "__main__":
     unittest.main()

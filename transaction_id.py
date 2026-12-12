@@ -15,8 +15,8 @@ from typing import List, Optional
 
 
 # Ethereum transaction ID pattern: '0x' followed by exactly 64 hex characters
-TX_ID_PATTERN = re.compile(r'^0x[0-9a-fA-F]{64}$')
 TX_ID_LENGTH = 64  # hex characters after '0x'
+TX_ID_PATTERN = re.compile(rf'^0x[0-9a-fA-F]{{{TX_ID_LENGTH}}}$')
 
 
 def is_valid_transaction_id(tx_id: str) -> bool:
@@ -105,7 +105,7 @@ def parse_transaction_ids(data: str) -> List[str]:
         return []
 
     # Find all candidate '0x...' tokens
-    candidates = re.findall(r'0x[0-9a-fA-F]+', data)
+    candidates = re.findall(rf'0[xX][0-9a-fA-F]{{{TX_ID_LENGTH}}}', data)
 
     seen: set = set()
     result: List[str] = []
@@ -122,7 +122,7 @@ def main() -> None:
     if len(sys.argv) > 1:
         file_path = sys.argv[1]
         try:
-            with open(file_path, 'r') as f:
+            with open(file_path, 'r', encoding='utf-8') as f:
                 input_data = f.read().strip()
             print(f"Reading from file: {file_path}")
         except FileNotFoundError:
