@@ -1,24 +1,30 @@
-# Contributing to Ethereum EIPs: Fixing "Uploads are disabled"
+# Fixing the "Uploads are disabled" Error for Ethereum EIPs
 
-If you've tried to contribute to the [Ethereum EIPs repository](https://github.com/ethereum/EIPs) and encountered the error **"Uploads are disabled"**, this guide explains why it happens and how to contribute correctly using the standard GitHub fork-and-pull-request workflow.
+If GitHub shows **"Uploads are disabled. File uploads require push access to this repository."** while you are trying to contribute to [`ethereum/EIPs`](https://github.com/ethereum/EIPs), you are usually attempting to upload files directly to the main EIPs repository.
 
----
+That repository only allows maintainers to push changes directly. Contributors should work from a **fork** and then open a **pull request**.
 
-## Why Does This Error Occur?
+## What the Error Means
 
-The Ethereum EIPs repository disables direct file uploads through the GitHub web UI to encourage contributors to use the proper Git workflow. This ensures changes go through code review and maintain repository quality.
+The message does **not** mean you cannot contribute. It means:
 
----
+- You do not have direct write access to `ethereum/EIPs`
+- GitHub is blocking uploads to the upstream repository
+- You need to submit your changes from your own fork instead
 
-## The Correct Contribution Workflow
+## Recommended Workflow
 
-### Step 1 — Fork the Repository
+Follow these steps to contribute the standard GitHub way.
 
-1. Go to [https://github.com/ethereum/EIPs](https://github.com/ethereum/EIPs)
-2. Click the **Fork** button in the top-right corner
-3. Select your account as the destination — this creates your own copy at `https://github.com/YOUR-USERNAME/EIPs`
+### 1. Fork the EIPs Repository
 
-### Step 2 — Clone Your Fork Locally
+Open the [ethereum/EIPs repository](https://github.com/ethereum/EIPs) and select **Fork**.
+
+Create a fork under your own GitHub account so you have permission to push changes there.
+
+### 2. Clone Your Fork
+
+Clone **your fork**, not the upstream repository:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/EIPs.git
@@ -27,88 +33,102 @@ cd EIPs
 
 Replace `YOUR-USERNAME` with your GitHub username.
 
-### Step 3 — Create a Feature Branch
+### 3. Add the Upstream Remote
 
-Always create a new branch for your changes instead of working directly on `main`:
-
-```bash
-git checkout -b my-eip-contribution
-```
-
-### Step 4 — Make Your Changes
-
-Add or edit files in your local copy. For example, to add a new EIP draft:
+Connect your local clone to the official EIPs repository so you can pull future updates:
 
 ```bash
-# Create your EIP file following the EIP template
-cp EIPS/eip-1.md EIPS/eip-XXXX.md
-# Edit the file with your content
+git remote add upstream https://github.com/ethereum/EIPs.git
+git remote -v
 ```
 
-### Step 5 — Commit Your Changes
+After this, `origin` should point to your fork and `upstream` should point to `ethereum/EIPs`.
+
+### 4. Create a Branch for Your Change
+
+Create a separate branch before editing files instead of working directly on `master`:
+
+```bash
+git checkout -b your-eip-change
+```
+
+Use a short, descriptive branch name that matches your work.
+
+### 5. Make Your Changes and Commit Them
+
+Edit the files you need. For a new EIP draft, copy the template and replace `draft_title_abbrev` with a short title:
+
+```bash
+cp eip-template.md EIPS/eip-draft_title_abbrev.md
+```
+
+Then commit your work:
 
 ```bash
 git add .
-git commit -m "Add EIP-XXXX: Brief description of your proposal"
+git commit -m "docs: describe your change"
 ```
 
-### Step 6 — Push Your Branch to GitHub
+Use a commit message that clearly explains what you changed.
+
+### 6. Push to Your Fork
+
+Push your branch to GitHub:
 
 ```bash
-git push origin my-eip-contribution
+git push -u origin your-eip-change
 ```
 
-### Step 7 — Open a Pull Request
+Because this push goes to **your fork**, GitHub allows it even though you do not have write access to the upstream repository.
 
-1. Go to your fork at `https://github.com/YOUR-USERNAME/EIPs`
-2. Click the **Compare & pull request** button that appears after pushing
-3. Fill in a clear title and description for your pull request
-4. Click **Create pull request**
+### 7. Open a Pull Request
 
-Your contribution will now go through the review process by EIP editors.
+After the push completes:
 
----
+1. Open your fork on GitHub
+2. Select the prompt to create a pull request
+3. Confirm the base repository is `ethereum/EIPs`
+4. Submit your pull request for review
 
 ## Keeping Your Fork Up to Date
 
-Before making new changes, sync your fork with the upstream repository to avoid conflicts:
+Before making new changes, sync your fork with the upstream repository:
 
 ```bash
-# Add the upstream remote (only needed once)
-git remote add upstream https://github.com/ethereum/EIPs.git
-
-# Fetch and merge the latest changes
 git fetch upstream
-git checkout main
-git merge upstream/main
-
-# Push the updated main to your fork
-git push origin main
+git checkout master
+git merge upstream/master
+git push origin master
 ```
 
----
+## If You Already Cloned the Wrong Repository
 
-## Troubleshooting
+If you cloned `https://github.com/ethereum/EIPs.git` directly and started working locally, you can usually fix it without losing your changes:
 
-| Problem | Solution |
-|---|---|
-| "Uploads are disabled" error | Use the fork + clone + PR workflow described above |
-| Merge conflicts | Run `git fetch upstream && git merge upstream/main` on your branch |
-| Push rejected | Ensure you're pushing to your fork (`origin`), not `upstream` |
-| PR not showing up | Make sure you pushed your feature branch, not `main` |
+```bash
+git remote rename origin upstream
+git remote add origin https://github.com/YOUR-USERNAME/EIPs.git
+git push -u origin your-eip-change
+```
 
----
+This keeps the official repository as `upstream` and makes your fork the new `origin`.
+
+## Troubleshooting Checklist
+
+If you still see the upload error, confirm that:
+
+- You are pushing to `https://github.com/YOUR-USERNAME/EIPs.git`
+- Your branch exists on your fork
+- You are opening a pull request instead of uploading directly to `ethereum/EIPs`
+- You are signed in to the GitHub account that owns the fork
 
 ## Resources
 
-- [Ethereum EIPs Repository](https://github.com/ethereum/EIPs)
-- [EIP-1: EIP Purpose and Guidelines](https://eips.ethereum.org/EIPS/eip-1)
-- [GitHub Docs: Forking a repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
+- [ethereum/EIPs repository](https://github.com/ethereum/EIPs)
+- [GitHub Docs: Fork a repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 - [GitHub Docs: Creating a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
-- [Ethereum Community Forum](https://ethereum-magicians.org/)
+- [GitHub Docs: Managing remote repositories](https://docs.github.com/en/get-started/git-basics/managing-remote-repositories)
 
----
+## Scope of This Repository
 
-## Contributing to This Guide
-
-Found something unclear or out of date? See [CONTRIBUTING.md](CONTRIBUTING.md) for how to improve this guide.
+This repository is only a guide for the contribution workflow. It is **not** the place to submit actual EIP changes. For real proposals and edits, use the [`ethereum/EIPs`](https://github.com/ethereum/EIPs) repository.
