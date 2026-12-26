@@ -46,7 +46,7 @@ After this, `origin` should point to your fork and `upstream` should point to `e
 
 ### 4. Create a Branch for Your Change
 
-Create a separate branch before editing files:
+Create a separate branch before editing files instead of working directly on `master`:
 
 ```bash
 git checkout -b your-eip-change
@@ -56,7 +56,13 @@ Use a short, descriptive branch name that matches your work.
 
 ### 5. Make Your Changes and Commit Them
 
-Edit the files you need, then commit your work:
+Edit the files you need. For a new EIP draft, copy the template and replace `draft_title_abbrev` with a short title:
+
+```bash
+cp eip-template.md EIPS/eip-draft_title_abbrev.md
+```
+
+Then commit your work:
 
 ```bash
 git add .
@@ -83,6 +89,17 @@ After the push completes:
 2. Select the prompt to create a pull request
 3. Confirm the base repository is `ethereum/EIPs`
 4. Submit your pull request for review
+
+## Keeping Your Fork Up to Date
+
+Before making new changes, sync your fork with the upstream repository:
+
+```bash
+git fetch upstream
+git checkout master
+git merge upstream/master
+git push origin master
+```
 
 ## If You Already Cloned the Wrong Repository
 
