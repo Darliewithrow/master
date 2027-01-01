@@ -1,5 +1,7 @@
 # Fixing the "Uploads are disabled" Error for Ethereum EIPs
 
+[Deutsche Version](README.de.md)
+
 If GitHub shows **"Uploads are disabled. File uploads require push access to this repository."** while you are trying to contribute to [`ethereum/EIPs`](https://github.com/ethereum/EIPs), you are usually attempting to upload files directly to the main EIPs repository.
 
 That repository only allows maintainers to push changes directly. Contributors should work from a **fork** and then open a **pull request**.
